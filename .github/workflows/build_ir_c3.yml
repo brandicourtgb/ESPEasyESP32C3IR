@@ -21,8 +21,10 @@ jobs:
       - name: Build normal_IR_ESP32c3_4M316k
         run: pio run -e normal_IR_ESP32c3_4M316k
 
-      - name: Upload firmware.bin
+            - name: Upload firmware.bin
         uses: actions/upload-artifact@v4
         with:
           name: ESPEasy_normal_IR_ESP32c3_4M316k
-          path: .pio/build/normal_IR_ESP32c3_4M316k/firmware.bin
+          path: |
+            build_output/bin/*.bin
+            .pio/build/normal_IR_ESP32c3_4M316k/*.bin
