@@ -1,0 +1,28 @@
+name: Build ESPEasy C3 IR
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install PlatformIO
+        run: pip install -U platformio
+
+      - name: Build normal_IR_ESP32c3_4M316k
+        run: pio run -e normal_IR_ESP32c3_4M316k
+
+      - name: Upload firmware.bin
+        uses: actions/upload-artifact@v4
+        with:
+          name: ESPEasy_normal_IR_ESP32c3_4M316k
+          path: .pio/build/normal_IR_ESP32c3_4M316k/firmware.bin
